@@ -100,3 +100,5 @@
     navigator.serviceWorker.register(new URL('sw.js', location.href).href).catch(function () {});
   }
 })();
+/* Keep the badge clear of sticky product headers when scrolled to. */
+(function(){var s=document.createElement('style');s.textContent='.install-app{scroll-margin-top:96px}';document.head.appendChild(s);})();
