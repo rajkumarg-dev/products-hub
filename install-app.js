@@ -82,3 +82,21 @@
     setTimeout(function () { section.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 350);
   }
 })();
+/* Ensure each product page is installable even if its head has no PWA tags yet. */
+(function () {
+  if (!document.querySelector('link[rel="manifest"]')) {
+    var m = document.createElement('link');
+    m.rel = 'manifest'; m.href = new URL('manifest.webmanifest', location.href).href;
+    document.head.appendChild(m);
+  }
+  [['mobile-web-app-capable', 'yes'], ['apple-mobile-web-app-capable', 'yes'], ['apple-mobile-web-app-status-bar-style', 'default']].forEach(function (pair) {
+    if (!document.querySelector('meta[name="' + pair[0] + '"]')) {
+      var meta = document.createElement('meta');
+      meta.name = pair[0]; meta.content = pair[1];
+      document.head.appendChild(meta);
+    }
+  });
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register(new URL('sw.js', location.href).href).catch(function () {});
+  }
+})();
